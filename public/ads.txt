@@ -1,2 +1,2 @@
 # Google AdSense Authorized Digital Sellers (ads.txt)
-# Add Google's exact seller record when AdSense provides your real publisher ID. Never use a placeholder ID.
+google.com, pub-1070388205687064, DIRECT, f08c47fec0942fa0
