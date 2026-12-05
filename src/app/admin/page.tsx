@@ -1239,7 +1239,7 @@ export default function AdminPage() {
                 className={`px-1.5 py-0.5 rounded-full text-[10px] ${adSettings.enabled ? 'bg-emerald-50 text-emerald-700' : 'bg-ink-100 text-ink-600'
                   }`}
               >
-                {adSettings.enabled ? 'مفعلة' : 'متوقفة'}
+                {adSettings.enabled ? 'مفتاح مفعّل' : 'مفتاح متوقف'}
               </span>
             </button>
 
@@ -2166,9 +2166,9 @@ export default function AdminPage() {
                     <Sliders className="w-5 h-5" />
                   </div>
                   <div>
-                    <h2 className="font-black text-ink-950">مواضع إعلانات Google AdSense المتوافقة رسمياً</h2>
+                    <h2 className="font-black text-ink-950">إعداد مواضع إعلانات Google AdSense</h2>
                     <p className="text-xs text-ink-500">
-                      حدد بعلامة (✓) المواضع الدقيقة التي تريد ظهور الإعلانات فيها عبر كافة صفحات الموقع
+                      إعداد المواضع لا يعني موافقة Google. لن تظهر الوحدات قبل ضبط NEXT_PUBLIC_ADSENSE_ADS_ENABLED=true بعد الموافقة.
                     </p>
                   </div>
                 </div>
@@ -2177,7 +2177,7 @@ export default function AdminPage() {
                     }`}
                 >
                   <span className={`w-2 h-2 rounded-full ${adSettings.enabled ? 'bg-emerald-500' : 'bg-ink-400'}`} />
-                  {adSettings.enabled ? 'الإعلانات مفعلة عامة' : 'الإعلانات متوقفة عامة'}
+                  {adSettings.enabled ? 'مفتاح عرض الإعلانات مفعّل' : 'مفتاح عرض الإعلانات متوقف'}
                 </span>
               </div>
 
@@ -2187,7 +2187,7 @@ export default function AdminPage() {
                   <div>
                     <strong className="block text-sm text-ink-950 font-black">المفتاح الرئيسي لإعلانات الموقع</strong>
                     <span className="text-xs text-ink-500">
-                      تشغيل أو إيقاف كافة الوحدات الإعلانية في كامل الموقع فورياً بنقرة واحدة
+                      السماح بعرض الوحدات أو إيقافها؛ يتطلب العرض أيضاً موافقة Google والإعداد البيئي.
                     </span>
                   </div>
                   <input
@@ -2207,7 +2207,7 @@ export default function AdminPage() {
                         <span>🏠 مواضع الصفحة الرئيسية (Home Page)</span>
                       </h3>
                       <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">
-                        متوافق مع سياسات AdSense ✅
+                        راجع موضع الإعلان وسياق الصفحة
                       </span>
                     </div>
 
@@ -2260,11 +2260,11 @@ export default function AdminPage() {
                         <span>📄 مواضع صفحة تفاصيل الوظيفة (Job Detail)</span>
                       </h3>
                       <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">
-                        أعلى عائد للنقرات المحسوبة ✅
+                        أبقِ الإعلان مستقلاً عن أزرار التقديم
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <label className="flex items-start gap-3 p-3 bg-white rounded-xl border border-line cursor-pointer hover:border-saffron-300 transition">
                         <input
                           type="checkbox"
@@ -2294,19 +2294,6 @@ export default function AdminPage() {
                       <label className="flex items-start gap-3 p-3 bg-white rounded-xl border border-line cursor-pointer hover:border-saffron-300 transition">
                         <input
                           type="checkbox"
-                          checked={adSettings.jobDetailBeforeApply}
-                          onChange={(e) => setAdSettings({ ...adSettings, jobDetailBeforeApply: e.target.checked })}
-                          className="mt-0.5 h-4 w-4 accent-saffron-500 rounded shrink-0"
-                        />
-                        <div className="text-xs">
-                          <strong className="block text-ink-900">قبل التقديم (مسافة أمان)</strong>
-                          <span className="text-[11px] text-ink-400">فوق زر التقديم مع عزل لمنع النقرات العرضية</span>
-                        </div>
-                      </label>
-
-                      <label className="flex items-start gap-3 p-3 bg-white rounded-xl border border-line cursor-pointer hover:border-saffron-300 transition">
-                        <input
-                          type="checkbox"
                           checked={adSettings.jobDetailBottom}
                           onChange={(e) => setAdSettings({ ...adSettings, jobDetailBottom: e.target.checked })}
                           className="mt-0.5 h-4 w-4 accent-saffron-500 rounded shrink-0"
@@ -2326,7 +2313,7 @@ export default function AdminPage() {
                         <span>📑 مواضع صفحات الأقسام والبحث (Sectors & Search)</span>
                       </h3>
                       <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">
-                        متوافق مع صفحات التدريب والنتائج ✅
+                        راجع ملاءمة محتوى كل صفحة
                       </span>
                     </div>
 
@@ -2359,18 +2346,6 @@ export default function AdminPage() {
                         </div>
                       </label>
 
-                      <label className="flex items-start gap-3 p-3 bg-white rounded-xl border border-line cursor-pointer hover:border-saffron-300 transition">
-                        <input
-                          type="checkbox"
-                          checked={adSettings.sidebarSticky ?? true}
-                          onChange={(e) => setAdSettings({ ...adSettings, sidebarSticky: e.target.checked })}
-                          className="mt-0.5 h-4 w-4 accent-saffron-500 rounded shrink-0"
-                        />
-                        <div className="text-xs">
-                          <strong className="block text-ink-900">الشريط الجانبي اللاصق (Sticky Sidebar)</strong>
-                          <span className="text-[11px] text-ink-400">إعلان ثابت بجانب تفاصيل الوظيفة أثناء التمرير</span>
-                        </div>
-                      </label>
                     </div>
                   </div>
                 </div>
@@ -2384,7 +2359,7 @@ export default function AdminPage() {
                     <input
                       value={adSettings.slotId}
                       onChange={(e) => setAdSettings({ ...adSettings, slotId: e.target.value })}
-                      placeholder="مثال: 1234567890"
+                      placeholder="الرقم من وحدة AdSense"
                       className="w-full rounded-xl border border-line bg-paper-2/60 px-3 py-2 text-xs font-mono focus:bg-white focus:border-saffron-500"
                     />
                   </div>
@@ -2418,7 +2393,7 @@ export default function AdminPage() {
                   className={`text-xs font-bold ${adSettingsMessage.includes('بنجاح') ? 'text-emerald-700' : 'text-ink-500'
                     }`}
                 >
-                  {adSettingsMessage || 'كافة المواضع متوافقة ومفحوصة وفق سياسات Google AdSense الرسمية.'}
+                  {adSettingsMessage || 'لا تضمن إعدادات المواضع الامتثال أو قبول الموقع في AdSense.'}
                 </p>
                 <button
                   onClick={saveAdSettings}

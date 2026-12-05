@@ -10,13 +10,42 @@ export interface SocialSettings {
 }
 
 export const DEFAULT_SOCIAL_SETTINGS: SocialSettings = {
-  telegramUrl: 'https://t.me/wadhaef_sa',
-  whatsappUrl: 'https://whatsapp.com/channel/0029Vaexample',
-  xUrl: 'https://x.com/wadhaef_sa',
-  tiktokUrl: 'https://tiktok.com/@wadhaef_sa',
-  instagramUrl: 'https://instagram.com/wadhaef_sa',
-  snapchatUrl: 'https://snapchat.com/add/wadhaef_sa',
+  telegramUrl: '',
+  whatsappUrl: '',
+  xUrl: '',
+  tiktokUrl: '',
+  instagramUrl: '',
+  snapchatUrl: '',
 };
+
+const socialHosts: Record<keyof SocialSettings, string[]> = {
+  telegramUrl: ['t.me'],
+  whatsappUrl: ['whatsapp.com', 'chat.whatsapp.com'],
+  xUrl: ['x.com'],
+  tiktokUrl: ['tiktok.com'],
+  instagramUrl: ['instagram.com'],
+  snapchatUrl: ['snapchat.com'],
+};
+
+export function getSocialUrl(value: string, platform: keyof SocialSettings): string | null {
+  try {
+    const url = new URL(value);
+    const hostAllowed = socialHosts[platform].some(
+      (host) => url.hostname === host || url.hostname.endsWith(`.${host}`)
+    );
+    if (
+      url.protocol !== 'https:'
+      || !hostAllowed
+      || url.pathname === '/'
+      || url.href.toLowerCase().includes('example')
+    ) {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
 
 export function normalizeSocialSettings(value: unknown): SocialSettings {
   const input = (value && typeof value === 'object' ? value : {}) as Partial<SocialSettings>;

@@ -23,7 +23,7 @@ export interface AdSettings {
   format: AdFormat;
   label: string;
 
-  // Placements across the site (100% Google AdSense Compliant):
+  // Enabled insertions; each placement still needs policy and UX review.
   homeTop: boolean;
   homeInFeed: boolean;
   homeBottom: boolean;
@@ -41,8 +41,8 @@ export interface AdSettings {
 }
 
 export const DEFAULT_AD_SETTINGS: AdSettings = {
-  enabled: true,
-  slotId: '1234567890',
+  enabled: false,
+  slotId: '',
   format: 'auto',
   label: 'إعلان تجاري مدعوم',
 
@@ -63,13 +63,13 @@ export const DEFAULT_AD_SETTINGS: AdSettings = {
 
 function normalize(value: unknown): AdSettings {
   const input = (value && typeof value === 'object' ? value : {}) as Partial<AdSettings>;
-  const enabled = input.enabled !== false;
+  const enabled = input.enabled === true;
   const legacyHome = input.showOnHome !== false;
   const legacyJob = input.showOnJobDetail !== false;
 
   return {
     enabled,
-    slotId: typeof input.slotId === 'string' && input.slotId.trim() ? input.slotId.trim() : DEFAULT_AD_SETTINGS.slotId,
+    slotId: isValidAdSlotId(input.slotId) ? input.slotId.trim() : DEFAULT_AD_SETTINGS.slotId,
     format: input.format === 'fluid' || input.format === 'rectangle' ? input.format : 'auto',
     label: typeof input.label === 'string' && input.label.trim() ? input.label.trim().slice(0, 80) : DEFAULT_AD_SETTINGS.label,
 
@@ -89,6 +89,14 @@ function normalize(value: unknown): AdSettings {
     showOnHome: legacyHome,
     showOnJobDetail: legacyJob,
   };
+}
+
+export function isValidAdSensePublisherId(value: unknown): value is string {
+  return typeof value === 'string' && /^ca-pub-\d{16}$/.test(value.trim());
+}
+
+export function isValidAdSlotId(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{3,20}$/.test(value.trim()) && value.trim() !== '1234567890';
 }
 
 export async function getAdSettings(): Promise<AdSettings> {

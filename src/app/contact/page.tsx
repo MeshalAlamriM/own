@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import PageHeader from '@/components/PageHeader';
-import { Mail, MessageSquare, Send, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
+import { Mail, CheckCircle2, MapPin, AlertCircle } from 'lucide-react';
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -71,28 +71,6 @@ export default function ContactPage() {
                   >
                     info@job2sa.com
                   </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center shrink-0">
-                  <Send className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="block font-bold text-ink-800">قناة التيليجرام:</span>
-                  <a href="https://t.me" target="_blank" rel="noopener noreferrer" className="text-sky-600 hover:underline">
-                    @wadhaef_sa
-                  </a>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-xl bg-saffron-50 text-saffron-700 flex items-center justify-center shrink-0">
-                  <MessageSquare className="w-4 h-4" />
-                </div>
-                <div>
-                  <span className="block font-bold text-ink-800">قناة الواتساب:</span>
-                  <span className="text-ink-700 font-medium">متاحة عبر الرابط المباشر بالموقع</span>
                 </div>
               </div>
 

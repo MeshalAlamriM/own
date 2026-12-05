@@ -20,9 +20,11 @@ Optional Telegram variables: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHANNEL_ID`.
 - Job summary and description are reduced to safe text before they are written through the admin API.
 - Logo uploads accept raster image formats only; SVG uploads are disabled to avoid serving active markup as an image.
 
-## AdSense (deliberately deferred)
+## AdSense readiness (approval not yet established)
 
-Ads are not enabled. Do not add a placeholder publisher ID. After Google approves the site, set a real `NEXT_PUBLIC_ADSENSE_ID`, pass a real ad unit ID as `slotId` to each `AdBanner`, and replace `public/ads.txt` with Google's exact seller record.
+AdSense approval is not guaranteed by the code. For site verification and review, use the real `NEXT_PUBLIC_ADSENSE_ID` supplied by your AdSense account. Individual ad units stay hidden unless `NEXT_PUBLIC_ADSENSE_ADS_ENABLED=true`, the admin ad setting is enabled, and a real numeric ad-unit ID is configured; leave this environment flag `false` until approval. Never use placeholder IDs. Publish the exact seller line provided by AdSense in `public/ads.txt`. For traffic in the EEA, UK, or Switzerland, configure a Google-certified CMP and the required consent settings before serving ads.
+
+Before applying, verify the live site has original, useful content; confirm every job and its sources, dates, and application links; remove expired or unverified listings; and correct contact/social links. The current live site review found a placeholder-only `ads.txt`, stale active job listings, and social links resolving to the site's own homepage. These need to be fixed in the production data/settings as well as in code.
 
 ## Before production
 

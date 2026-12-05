@@ -150,6 +150,20 @@ function isPublishableJob(job: Job): boolean {
   return true;
 }
 
+function withCurrentJobStatus(job: Job): Job {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(job.endDate) || job.status === 'results') return job;
+
+  const dateParts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Riyadh',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const today = `${dateParts.find((part) => part.type === 'year')?.value}-${dateParts.find((part) => part.type === 'month')?.value}-${dateParts.find((part) => part.type === 'day')?.value}`;
+
+  return job.endDate < today && job.status !== 'expired' ? { ...job, status: 'expired' } : job;
+}
+
 // Convert TypeScript Job model to Supabase DB row
 function jobToRow(job: Job) {
   return {
@@ -193,9 +207,6 @@ export async function getAllJobs(filters?: JobFilterParams): Promise<Job[]> {
       if (filters?.sector && filters.sector !== 'all') {
         query = query.eq('sector', filters.sector);
       }
-      if (filters?.status && filters.status !== 'all') {
-        query = query.eq('status', filters.status);
-      }
       if (filters?.city && filters.city !== 'all') {
         query = query.ilike('city', `%${filters.city}%`);
       }
@@ -203,7 +214,11 @@ export async function getAllJobs(filters?: JobFilterParams): Promise<Job[]> {
       const { data, error } = await query.order('publish_date', { ascending: false });
 
       if (!error && data) {
-        let results = data.map(rowToJob).filter(isPublishableJob);
+        let results = data.map(rowToJob).map(withCurrentJobStatus).filter(isPublishableJob);
+
+        if (filters?.status && filters.status !== 'all') {
+          results = results.filter((job) => job.status === filters.status);
+        }
 
         if (filters?.query) {
           const q = filters.query.toLowerCase().trim();
@@ -232,7 +247,7 @@ export async function getAllJobs(filters?: JobFilterParams): Promise<Job[]> {
   }
 
   // Fallback to local storage
-  const jobs = getJobsFromStorage();
+  const jobs = getJobsFromStorage().map(withCurrentJobStatus);
 
   if (!filters) {
     return jobs.sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
@@ -315,7 +330,8 @@ export async function getJobBySlug(slug: string): Promise<Job | undefined> {
   }
 
   const jobs = getJobsFromStorage();
-  return jobs.find(j => j.slug === decodedSlug || j.id === decodedSlug || j.slug === slug);
+  const job = jobs.find((item) => item.slug === decodedSlug || item.id === decodedSlug || item.slug === slug);
+  return job ? withCurrentJobStatus(job) : undefined;
 }
 
 export async function getJobById(id: string): Promise<Job | undefined> {

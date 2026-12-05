@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Send, ArrowUpLeft, ShieldCheck } from 'lucide-react';
-import { DEFAULT_SOCIAL_SETTINGS, SocialSettings } from '@/lib/social-settings';
+import { DEFAULT_SOCIAL_SETTINGS, getSocialUrl, SocialSettings } from '@/lib/social-settings';
 
 function XIcon({ className = 'w-4 h-4' }: { className?: string }) {
   return (
@@ -95,11 +95,17 @@ export default function Footer() {
       .catch(() => undefined);
   }, []);
 
+  const telegramUrl = getSocialUrl(social.telegramUrl, 'telegramUrl');
+  const whatsappUrl = getSocialUrl(social.whatsappUrl, 'whatsappUrl');
+  const xUrl = getSocialUrl(social.xUrl, 'xUrl');
+  const tiktokUrl = getSocialUrl(social.tiktokUrl, 'tiktokUrl');
+  const instagramUrl = getSocialUrl(social.instagramUrl, 'instagramUrl');
+
   return (
     <footer className="relative bg-ink-950 text-ink-300 mt-8 grain">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* CTA band */}
-        <div className="-translate-y-1/2">
+        {(telegramUrl || whatsappUrl) && <div className="-translate-y-1/2">
           <div className="relative overflow-hidden rounded-3xl bg-saffron-400 text-ink-950 px-6 sm:px-10 py-8 sm:py-9 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-lift">
             <div className="absolute -left-10 -top-16 w-56 h-56 rounded-full bg-saffron-300/70" />
             <div className="absolute left-24 -bottom-20 w-40 h-40 rounded-full bg-saffron-500/40" />
@@ -112,8 +118,8 @@ export default function Footer() {
               </p>
             </div>
             <div className="relative flex flex-wrap items-center gap-3">
-              <a
-                href={social.telegramUrl}
+              {telegramUrl && <a
+                href={telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 h-12 px-5 rounded-xl bg-ink-950 text-white text-[14px] font-semibold hover:bg-ink-800 transition-colors"
@@ -121,22 +127,22 @@ export default function Footer() {
                 <Send className="w-4 h-4 text-saffron-400" />
                 <span>قناة تيليجرام</span>
                 <ArrowUpLeft className="w-4 h-4 text-ink-400" />
-              </a>
-              <a
-                href={social.whatsappUrl}
+              </a>}
+              {whatsappUrl && <a
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 h-12 px-5 rounded-xl bg-white/70 text-ink-950 text-[14px] font-semibold hover:bg-white transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>قناة واتساب</span>
-              </a>
+              </a>}
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* Columns */}
-        <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 pb-12 -mt-8">
+        <div className={`grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 pb-12 ${telegramUrl || whatsappUrl ? '-mt-8' : ''}`}>
           <div className="col-span-2 lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
               <Image
@@ -154,36 +160,36 @@ export default function Footer() {
               منصة سعودية مستقلة ترصد إعلانات التوظيف الرسمية في القطاعات الحكومية والعسكرية والشركات، وبرامج التدريب ونتائج القبول، وتضع رابط التقديم الرسمي أمامك مباشرة.
             </p>
             <div className="flex items-center gap-2 flex-wrap">
-              <a
-                href={social.telegramUrl}
+              {telegramUrl && <a
+                href={telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="تيليجرام"
                 className="w-10 h-10 rounded-xl border border-ink-700 text-ink-300 hover:text-ink-950 hover:bg-saffron-400 hover:border-saffron-400 flex items-center justify-center transition-colors"
               >
                 <Send className="w-4 h-4" />
-              </a>
-              <a
-                href={social.whatsappUrl}
+              </a>}
+              {whatsappUrl && <a
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="واتساب"
                 className="w-10 h-10 rounded-xl border border-ink-700 text-ink-300 hover:text-ink-950 hover:bg-saffron-400 hover:border-saffron-400 flex items-center justify-center transition-colors"
               >
                 <WhatsAppIcon />
-              </a>
-              <a
-                href={social.xUrl}
+              </a>}
+              {xUrl && <a
+                href={xUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="منصة X"
                 className="w-10 h-10 rounded-xl border border-ink-700 text-ink-300 hover:text-ink-950 hover:bg-saffron-400 hover:border-saffron-400 flex items-center justify-center transition-colors"
               >
                 <XIcon />
-              </a>
-              {social.tiktokUrl && (
+              </a>}
+              {tiktokUrl && (
                 <a
-                  href={social.tiktokUrl}
+                  href={tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="تيك توك"
@@ -192,9 +198,9 @@ export default function Footer() {
                   <TikTokIcon />
                 </a>
               )}
-              {social.instagramUrl && (
+              {instagramUrl && (
                 <a
-                  href={social.instagramUrl}
+                  href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="إنستغرام"

@@ -5,6 +5,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { getSiteUrl } from '@/lib/site';
+import { isValidAdSensePublisherId } from '@/lib/ad-settings';
 
 const plex = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'],
@@ -22,6 +23,9 @@ export const viewport: Viewport = {
 const siteUrl = getSiteUrl();
 const googleTagId = process.env.NEXT_PUBLIC_GOOGLE_TAG_ID?.trim();
 const isGoogleTagManager = googleTagId?.startsWith('GTM-');
+const adsensePublisherId = isValidAdSensePublisherId(process.env.NEXT_PUBLIC_ADSENSE_ID)
+  ? process.env.NEXT_PUBLIC_ADSENSE_ID.trim()
+  : undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -142,12 +146,12 @@ export default function RootLayout({
             />
           </noscript>
         )}
-        {process.env.NEXT_PUBLIC_ADSENSE_ID && (
+        {adsensePublisherId && (
           <Script
             async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_ID}`}
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
+            strategy="beforeInteractive"
           />
         )}
         <Header />

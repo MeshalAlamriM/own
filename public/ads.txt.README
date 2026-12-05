@@ -1,3 +1,4 @@
-# Set NEXT_PUBLIC_SITE_URL to the canonical production origin, e.g. https://your-domain.example
-# Set NEXT_PUBLIC_ADSENSE_ID only after Google approves the site and provides a real ca-pub ID.
-# Create a distinct numeric AdSense ad-unit ID and pass it as the slotId prop to AdBanner.
+# Set NEXT_PUBLIC_SITE_URL to the canonical production origin.
+# Use the real NEXT_PUBLIC_ADSENSE_ID from your AdSense account to verify the site.
+# Keep NEXT_PUBLIC_ADSENSE_ADS_ENABLED=false until the site is approved and real ad-unit IDs are configured.
+# Then publish the exact seller line provided by AdSense in this file.

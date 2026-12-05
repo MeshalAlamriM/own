@@ -94,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // Dynamic job detail routes
-  const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => ({
+  const jobRoutes: MetadataRoute.Sitemap = jobs.filter((job) => job.status !== 'expired').map((job) => ({
     url: `${baseUrl}/jobs/${job.slug}`,
     lastModified: job.publishDate ? new Date(job.publishDate) : buildDate,
     changeFrequency: 'daily',

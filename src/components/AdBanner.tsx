@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { AdPlacement, AdSettings, DEFAULT_AD_SETTINGS } from '@/lib/ad-settings';
+import {
+  AdPlacement,
+  AdSettings,
+  DEFAULT_AD_SETTINGS,
+  isValidAdSensePublisherId,
+  isValidAdSlotId,
+} from '@/lib/ad-settings';
 
 declare global {
   interface Window {
@@ -50,7 +56,9 @@ function isPlacementEnabled(placement: AdPlacement, settings: AdSettings): boole
 
 export default function AdBanner({ placement, className = '', label, slotId }: AdBannerProps) {
   const [settings, setSettings] = useState<AdSettings | null>(null);
-  const publisherId = process.env.NEXT_PUBLIC_ADSENSE_ID;
+  const configuredPublisherId = process.env.NEXT_PUBLIC_ADSENSE_ID;
+  const publisherId = isValidAdSensePublisherId(configuredPublisherId) ? configuredPublisherId.trim() : undefined;
+  const adsAreApprovedAndEnabled = process.env.NEXT_PUBLIC_ADSENSE_ADS_ENABLED === 'true';
   const adRef = useRef<HTMLModElement | null>(null);
 
   useEffect(() => {
@@ -61,10 +69,11 @@ export default function AdBanner({ placement, className = '', label, slotId }: A
   }, []);
 
   useEffect(() => {
-    if (!publisherId || !settings || !settings.enabled) return;
+    if (!publisherId || !adsAreApprovedAndEnabled || !settings || !settings.enabled) return;
     if (!isPlacementEnabled(placement, settings)) return;
 
     const activeSlotId = slotId || settings.slotId;
+    if (!isValidAdSlotId(activeSlotId)) return;
     const sendEvent = (eventType: 'impression' | 'click') => {
       fetch('/api/ads/event', {
         method: 'POST',
@@ -106,52 +115,44 @@ export default function AdBanner({ placement, className = '', label, slotId }: A
       observer?.disconnect();
       element.removeEventListener('click', onClick);
     };
-  }, [publisherId, placement, settings, slotId]);
+  }, [publisherId, adsAreApprovedAndEnabled, placement, settings, slotId]);
 
   useEffect(() => {
     try {
-      if (publisherId && settings && typeof window !== 'undefined') {
+      const activeSlotId = slotId || settings?.slotId;
+      if (
+        publisherId
+        && adsAreApprovedAndEnabled
+        && settings?.enabled
+        && isValidAdSlotId(activeSlotId)
+        && typeof window !== 'undefined'
+      ) {
         (window.adsbygoogle = window.adsbygoogle || []).push({});
       }
     } catch {
       // Ignore if AdSense script is blocked or not yet active.
     }
-  }, [publisherId, settings]);
+  }, [publisherId, adsAreApprovedAndEnabled, settings, slotId]);
 
-  if (!settings || !settings.enabled) return null;
+  if (!publisherId || !adsAreApprovedAndEnabled || !settings || !settings.enabled) return null;
   if (!isPlacementEnabled(placement, settings)) return null;
 
   const displayLabel = label || settings.label;
   const activeSlotId = slotId || settings.slotId;
+  if (!isValidAdSlotId(activeSlotId)) return null;
 
-  if (publisherId) {
-    return (
-      <div className={`my-6 text-center overflow-hidden ${className}`}>
-        <span className="text-[11px] text-ink-400 block mb-1.5 font-medium">{displayLabel}</span>
-        <ins
-          ref={adRef}
-          className="adsbygoogle"
-          style={{ display: 'block' }}
-          data-ad-client={publisherId}
-          data-ad-slot={activeSlotId}
-          data-ad-format={settings.format}
-          data-full-width-responsive="true"
-        />
-      </div>
-    );
-  }
-
-  // Visual placeholder in development/preview when AdSense ID is not yet configured
   return (
-    <div className={`my-6 text-center ${className}`}>
-      <div className="mx-auto max-w-4xl rounded-2xl border border-dashed border-line bg-paper-2/60 p-4 sm:p-5 text-center">
-        <span className="text-[10px] font-bold text-ink-400 block mb-1 tracking-wider uppercase">
-          {displayLabel} • موضع AdSense ({placement})
-        </span>
-        <p className="text-xs text-ink-500 font-bold">
-          موضع إعلاني متوافق 100% مع معايير Google AdSense (يظهر الإعلان الفعلي فور وضع معرف AdSense)
-        </p>
-      </div>
+    <div className={`my-6 text-center overflow-hidden ${className}`}>
+      <span className="text-[11px] text-ink-400 block mb-1.5 font-medium">{displayLabel}</span>
+      <ins
+        ref={adRef}
+        className="adsbygoogle"
+        style={{ display: 'block' }}
+        data-ad-client={publisherId}
+        data-ad-slot={activeSlotId}
+        data-ad-format={settings.format}
+        data-full-width-responsive="true"
+      />
     </div>
   );
 }

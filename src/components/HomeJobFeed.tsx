@@ -153,7 +153,10 @@ export default function HomeJobFeed({
     !expiringWeek &&
     !searchQuery.trim();
 
-  const featuredJobs = useMemo(() => initialJobs.filter((j) => j.featured).slice(0, 3), [initialJobs]);
+  const featuredJobs = useMemo(
+    () => initialJobs.filter((job) => job.featured && job.status !== 'expired' && job.status !== 'results').slice(0, 3),
+    [initialJobs]
+  );
 
   const shown = filteredJobs.slice(0, visible);
   const remaining = filteredJobs.length - shown.length;

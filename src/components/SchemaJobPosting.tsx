@@ -2,6 +2,8 @@ import { Job } from '@/types/job';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 export default function SchemaJobPosting({ job }: { job: Job }) {
+  if (job.status === 'expired' || job.status === 'results' || job.sector === 'results') return null;
+
   // Construct Schema.org JobPosting object
   const schema = {
     '@context': 'https://schema.org',
@@ -24,14 +26,6 @@ export default function SchemaJobPosting({ job }: { job: Job }) {
         'addressLocality': job.city || 'الرياض',
         'addressRegion': job.location,
         'addressCountry': 'SA'
-      }
-    },
-    'baseSalary': {
-      '@type': 'MonetaryAmount',
-      'currency': 'SAR',
-      'value': {
-        '@type': 'QuantitativeValue',
-        'unitText': 'MONTH'
       }
     },
     'applicantLocationRequirements': {
