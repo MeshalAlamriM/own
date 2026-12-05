@@ -134,6 +134,13 @@ export default function RootLayout({
             )}
           </>
         )}
+        {adsensePublisherId && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body className="min-h-screen flex flex-col font-sans bg-paper text-ink-900">
         {isGoogleTagManager && googleTagId && (
@@ -145,14 +152,6 @@ export default function RootLayout({
               style={{ display: 'none', visibility: 'hidden' }}
             />
           </noscript>
-        )}
-        {adsensePublisherId && (
-          <Script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsensePublisherId}`}
-            crossOrigin="anonymous"
-            strategy="beforeInteractive"
-          />
         )}
         <Header />
         <main className="flex-1">
