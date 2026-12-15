@@ -1,0 +1,13 @@
+PASS wrong token
+PASS preview default
+PASS publication off
+PASS invalid date
+PASS old source
+PASS future source
+PASS non HTTPS
+PASS no source URL
+PASS invalid list
+PASS reject admin field
+PASS mock publish
+PASS canonical duplicate
+All 12 mock checks passed; no real network or database calls.
